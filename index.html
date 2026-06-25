@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UMG Lunch — Negotiation Notes</title>
+  <style>
+    :root {
+      --umg-black: #0a0a0a;
+      --umg-white: #ffffff;
+      --umg-gold: #c9a84c;
+      --umg-gold-light: #f0d080;
+      --umg-grey: #1c1c1e;
+      --umg-mid: #2c2c2e;
+      --umg-border: #3a3a3c;
+      --umg-text: #e5e5e7;
+      --umg-muted: #8e8e93;
+      --accent-green: #30d158;
+      --accent-orange: #ff9f0a;
+      --accent-red: #ff453a;
+      --accent-blue: #0a84ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--umg-black);
+      color: var(--umg-text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      padding: 48px 24px 80px;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--umg-border);
+    }
+
+    .header .logo {
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--umg-gold);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--umg-white);
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .header .subtitle {
+      color: var(--umg-muted);
+      font-size: 14px;
+    }
+
+    .header .subtitle strong {
+      color: var(--umg-gold);
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 44px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-number {
+      background: var(--umg-gold);
+      color: var(--umg-black);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 6px;
+      padding: 3px 8px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--umg-white);
+      letter-spacing: -0.3px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--umg-grey);
+      border: 1px solid var(--umg-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--umg-gold);
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      color: var(--umg-text);
+      margin-bottom: 10px;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .card .point {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      align-items: flex-start;
+    }
+
+    .card .point:last-child { margin-bottom: 0; }
+
+    .point-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--umg-gold);
+      border-radius: 50%;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ── Quote block ── */
+    .quote {
+      background: var(--umg-mid);
+      border-left: 3px solid var(--umg-gold);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-style: italic;
+      color: var(--umg-gold-light);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    /* ── Table ── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--umg-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead {
+      background: var(--umg-mid);
+    }
+
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--umg-muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--umg-border);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--umg-border);
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--umg-mid); }
+
+    tbody td {
+      padding: 12px 16px;
+      color: var(--umg-text);
+      vertical-align: top;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .badge-green { background: rgba(48,209,88,0.15); color: var(--accent-green); }
+    .badge-orange { background: rgba(255,159,10,0.15); color: var(--accent-orange); }
+    .badge-red { background: rgba(255,69,58,0.15); color: var(--accent-red); }
+
+    /* ── Steps ── */
+    .steps { list-style: none; }
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      background: var(--umg-gold);
+      color: var(--umg-black);
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--umg-white);
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
+      font-size: 14px;
+      color: var(--umg-text);
+    }
+
+    /* ── Questions ── */
+    .questions { list-style: none; }
+    .question-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 14px 16px;
+      background: var(--umg-grey);
+      border: 1px solid var(--umg-border);
+      border-radius: 10px;
+      align-items: flex-start;
+    }
+
+    .q-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .question-item p {
+      font-style: italic;
+      font-size: 14px;
+      color: var(--umg-gold-light);
+    }
+
+    /* ── Mindset pills ── */
+    .mindset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .mindset-grid { grid-template-columns: 1fr; }
+    }
+
+    .mindset-pill {
+      background: var(--umg-grey);
+      border: 1px solid var(--umg-border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .mindset-pill .icon { font-size: 20px; flex-shrink: 0; }
+    .mindset-pill p { font-size: 13.5px; color: var(--umg-text); line-height: 1.5; }
+
+    /* ── Cheat Sheet ── */
+    .cheat-item {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--umg-border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .cheat-trigger {
+      background: var(--umg-mid);
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--umg-gold);
+      width: 36%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .cheat-phrase {
+      background: var(--umg-grey);
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--umg-gold-light);
+      width: 64%;
+      display: flex;
+      align-items: center;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--umg-border);
+      color: var(--umg-muted);
+      font-size: 13px;
+    }
+
+    .footer span { color: var(--umg-gold); }
+
+    /* ── Warning box ── */
+    .warning {
+      background: rgba(255,159,10,0.08);
+      border: 1px solid rgba(255,159,10,0.3);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: var(--accent-orange);
+    }
+
+    .warning strong { font-weight: 700; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">🎵 Universal Music UK</div>
+    <h1>Lunch Meeting — Negotiation Notes</h1>
+    <div class="subtitle">Meeting with <strong>Warren</strong> · Director, Universal Music UK</div>
+  </div>
+
+  <!-- Section 1: Title Justification -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">Part 1</span>
+      <span class="section-title">🏷️ Title Justification</span>
+    </div>
+
+    <div class="card">
+      <h3>The Ask</h3>
+      <p>Remove "Junior" from the title → position as <strong>Account Manager, Media Partnerships</strong></p>
+    </div>
+
+    <div class="card">
+      <h3>Your Case — Why This Is Justified</h3>
+
+      <div class="point">
+        <div class="point-dot"></div>
+        <div><strong>Apple Platform Experience</strong><br>You come from Apple — one of UMG's most critical media partners (Apple Music, App Store, Apple TV+). You haven't just worked alongside platforms; you've worked <em>inside</em> one. That's a rare, senior perspective a Junior title doesn't reflect.</div>
+      </div>
+      <div class="point">
+        <div class="point-dot"></div>
+        <div><strong>Cross-Industry Fluency</strong><br>Media partnerships sits exactly at the intersection of tech and music. You already speak both languages — platform strategy, licensing dynamics, content distribution. Most juniors need 1–2 years to build that. You arrive with it on day one.</div>
+      </div>
+      <div class="point">
+        <div class="point-dot"></div>
+        <div><strong>Relationship Readiness</strong><br>A Junior Account Manager is typically still learning to manage external relationships. You've operated at Apple where stakeholder management and platform-level thinking are baseline expectations. You can own relationships, not shadow them.</div>
+      </div>
+      <div class="point">
+        <div class="point-dot"></div>
+        <div><strong>Strategic Signal</strong><br>Labels are actively trying to bridge music and tech culture. Your presence at Account Manager level sends a clear internal and external signal. "Junior" undersells that value — for you and for UMG.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>How to Say It at Lunch</h3>
+      <div class="quote">
+        "Warren, I'm genuinely excited about what this role represents — and I'd love to explore it properly. One thing I'd want to talk through is the title. Given my background at Apple, sitting inside one of UMG's biggest platform partners, I feel I'd be contributing at Account Manager level from day one. Would there be flexibility to reflect that?"
+      </div>
+      <p style="font-size:13px; color: var(--umg-muted);">Warm, direct, no pressure. You're opening a door — not making a demand. 🚪</p>
+    </div>
+  </div>
+
+  <!-- Section 2: Salary -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">Part 2</span>
+      <span class="section-title">💰 Salary Negotiation</span>
+    </div>
+
+    <div class="card">
+      <h3>Your Target Numbers</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scenario</th>
+              <th>Title Outcome</th>
+              <th>Target</th>
+              <th>Floor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-green">Best Case</span></td>
+              <td>Account Manager</td>
+              <td><strong>£44,000 – £48,000</strong></td>
+              <td>£40,000</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-orange">Middle Ground</span></td>
+              <td>Account Manager (negotiated)</td>
+              <td><strong>£40,000 – £44,000</strong></td>
+              <td>£38,000</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-red">Fallback</span></td>
+              <td>Junior Account Manager</td>
+              <td><strong>£36,000 – £38,000</strong></td>
+              <td>£34,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warning">
+        <strong>⚠️ Note:</strong> If they hold "Junior" AND won't move on salary — that's important data. It may signal limited flexibility or appetite to invest in you at the right level.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Conversation Sequence</h3>
+      <ul class="steps">
+        <li class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Let them go first</h4>
+            <p>Don't reveal a number. If asked, reflect back.</p>
+            <div class="quote">"I'd love to hear what you have in mind for the role — I want to make sure we're thinking about it at the same level before I put a number out there."</div>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Anchor high but reasonably</h4>
+            <p>If pushed for your number, say:</p>
+            <div class="quote">"Based on my experience and the market for platform-facing partnerships roles in London, I'd be looking at something in the £44–48k range — but I'm open to a conversation."</div>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Use your Apple leverage — without naming the figure</h4>
+            <div class="quote">"I'd be making a meaningful move to come across from Apple, so the package needs to reflect that value — both for me to feel good about the decision and for the signal it sends about how the role is positioned."</div>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Don't rush to fill silence 🤫</h4>
+            <p>After you name a number — pause. Let Warren respond. Silence is not awkward; it's negotiation.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section 3: Questions -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">Part 3</span>
+      <span class="section-title">🧠 Smart Questions to Ask Warren</span>
+    </div>
+
+    <div class="card">
+      <h3>Ask These — They Signal Seniority & Strategic Thinking</h3>
+      <ul class="questions">
+        <li class="question-item"><span class="q-icon">🎯</span><p>"What does success look like in the first 6 months for this role?"</p></li>
+        <li class="question-item"><span class="q-icon">🤝</span><p>"Which platforms or partners would I be primarily owning vs. supporting?"</p></li>
+        <li class="question-item"><span class="q-icon">🏗️</span><p>"Is this a new role or a backfill — and how has the team evolved recently?"</p></li>
+        <li class="question-item"><span class="q-icon">📡</span><p>"How does media partnerships sit within the broader label strategy right now?"</p></li>
+        <li class="question-item"><span class="q-icon">📈</span><p>"What's the growth trajectory — where have people in this role gone within UMG?"</p></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section 4: Mindset -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">Part 4</span>
+      <span class="section-title">🎯 Mindset for the Lunch</span>
+    </div>
+
+    <div class="mindset-grid">
+      <div class="mindset-pill"><span class="icon">🥗</span><p>This is a <strong>conversation, not an interview</strong>. Warren chose lunch for a reason — match that relaxed energy.</p></div>
+      <div class="mindset-pill"><span class="icon">🔍</span><p>You are <strong>evaluating them</strong> as much as they're considering you. Come with genuine curiosity.</p></div>
+      <div class="mindset-pill"><span class="icon">💪</span><p>Your leverage is real: they came to you, nothing is signed, your background is genuinely rare in their world.</p></div>
+      <div class="mindset-pill"><span class="icon">🌱</span><p><strong>Plant seeds today.</strong> Let the formal offer stage be where numbers get locked in. Don't over-negotiate at lunch.</p></div>
+      <div class="mindset-pill"><span class="icon">🤝</span><p>End warmly — you want Warren leaving lunch <strong>excited to make this work</strong>.</p></div>
+      <div class="mindset-pill"><span class="icon">✨</span><p>Close with: <em>"I'm genuinely excited about this, Warren. What are the next steps from your side?"</em></p></div>
+    </div>
+  </div>
+
+  <!-- Cheat Sheet -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">Cheat Sheet</span>
+      <span class="section-title">✅ Key Phrases — Quick Reference</span>
+    </div>
+
+    <div class="cheat-item">
+      <div class="cheat-trigger">On Title</div>
+      <div class="cheat-phrase">"Given my platform background, I'd love to explore Account Manager rather than Junior — I think it better reflects the contribution I'd make."</div>
+    </div>
+    <div class="cheat-item">
+      <div class="cheat-trigger">On Salary (deflect)</div>
+      <div class="cheat-phrase">"I'd love to hear what you have in mind first."</div>
+    </div>
+    <div class="cheat-item">
+      <div class="cheat-trigger">On Salary (if pushed)</div>
+      <div class="cheat-phrase">"I'd be thinking in the £44–48k range — happy to discuss."</div>
+    </div>
+    <div class="cheat-item">
+      <div class="cheat-trigger">Apple Leverage</div>
+      <div class="cheat-phrase">"It would be a meaningful move from Apple, so the package matters — but so does the opportunity."</div>
+    </div>
+    <div class="cheat-item">
+      <div class="cheat-trigger">Closing</div>
+      <div class="cheat-phrase">"I'm genuinely excited about this, Warren. What are the next steps from your side?"</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Good luck, Andreea — <span>you've got this 🎶✨</span>
+  </div>
+
+</div>
+</body>
+</html>
